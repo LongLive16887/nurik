@@ -140,7 +140,7 @@ const ObjectDetectionCamera = (props: {
   }, []);
 
   if (SSR) {
-    return <div>Loading...</div>;
+    return <div>Загрузка...</div>;
   }
 
   return (
@@ -190,7 +190,7 @@ const ObjectDetectionCamera = (props: {
               }}
               className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
             >
-              Capture Photo
+              фотографировать
             </button>
             <button
               onClick={async () => {
@@ -207,7 +207,7 @@ const ObjectDetectionCamera = (props: {
               
               `}
             >
-              Live Detection
+              REAL TIME
             </button>
           </div>
           <div className="flex items-stretch items-center justify-center gap-1">
@@ -218,7 +218,7 @@ const ObjectDetectionCamera = (props: {
               }}
               className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
             >
-              Switch Camera
+              изменить камеру
             </button>
             <button
               onClick={() => {
@@ -227,13 +227,13 @@ const ObjectDetectionCamera = (props: {
               }}
               className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
             >
-              Change Model
+              изменить модель
             </button>
             <button
               onClick={reset}
               className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
             >
-              Reset
+              сбросить
             </button>
           </div>
         </div>
@@ -284,22 +284,22 @@ const ObjectDetectionCamera = (props: {
             </button>
           </div>
         </div> */}
-        <div>Using {props.modelName}</div>
+        <div>Используется: {props.modelName}</div>
         <div className="flex flex-row flex-wrap items-center justify-between w-full gap-3 px-5">
           <div>
-            {'Model Inference Time: ' + inferenceTime.toFixed() + 'ms'}
+            {'Время инференса модели: ' + inferenceTime.toFixed() + 'мс'}
             <br />
-            {'Total Time: ' + totalTime.toFixed() + 'ms'}
+            {'Общее время: ' + totalTime.toFixed() + 'мс'}
             <br />
-            {'Overhead Time: +' + (totalTime - inferenceTime).toFixed(2) + 'ms'}
+            {'Оверхед: +' + (totalTime - inferenceTime).toFixed(2) + 'мс'}
           </div>
           <div>
             <div>
-              {'Model FPS: ' + (1000 / inferenceTime).toFixed(2) + 'fps'}
+              {'FPS модели: ' + (1000 / inferenceTime).toFixed(2) + 'fps'}
             </div>
-            <div>{'Total FPS: ' + (1000 / totalTime).toFixed(2) + 'fps'}</div>
+            <div>{'Общий FPS: ' + (1000 / totalTime).toFixed(2) + 'fps'}</div>
             <div>
-              {'Overhead FPS: ' +
+              {'Оверхед FPS: ' +
                 (1000 * (1 / totalTime - 1 / inferenceTime)).toFixed(2) +
                 'fps'}
             </div>

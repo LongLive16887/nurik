@@ -3,16 +3,16 @@ import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
     <Html lang="en">
-      <title>Real-Time Object Detection</title>
+      <title>Определение обьектов в реальном времени</title>
       <Head>
-        <meta name="application-name" content="Real-Time Object Detection" />
+        <meta name="application-name" content="Асо YOLO" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta
           name="apple-mobile-web-app-title"
-          content="Real-Time Object Detection"
+          content="Асо YOLO"
         />
-        <meta name="description" content="real time object detection using yolo demo" />
+        <meta name="description" content="Определение обьектов в реальном времени" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-config" content="/icons/browserconfig.xml" />
