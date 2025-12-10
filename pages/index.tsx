@@ -6,12 +6,9 @@ import dynamic from "next/dynamic";
 export default function Home() {
   return (
     <>
-      <main className="font-mono flex flex-col justify-center items-center  w-screen">
-        <h1 className="m-5 text-xl font-bold">Определение обьектов в реальном времени</h1>
+      <main className="font-mono flex flex-col justify-center items-center  w-screen h-screen bg-white">
+        <h1 className="m-5 text-xl font-bold text-black">Собиржонов Нурмухаммад</h1>
         <Yolo />
-        <p className="m-5">
-          автор: {"Жураев Асомиддин"}
-        </p>
       </main>
     </>
   );

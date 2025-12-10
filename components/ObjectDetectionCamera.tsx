@@ -2,6 +2,7 @@ import Webcam from 'react-webcam';
 import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { runModelUtils } from '../utils';
 import { InferenceSession, Tensor } from 'onnxruntime-web';
+import { HomeIcon, PlayIcon, SquareStopIcon, StopCircle } from 'lucide-react';
 
 const ObjectDetectionCamera = (props: {
   width: number;
@@ -181,17 +182,7 @@ const ObjectDetectionCamera = (props: {
       </div>
       <div className="flex flex-col items-center justify-center">
         <div className="flex flex-row flex-wrap items-center justify-center gap-1 m-5">
-          <div className="flex items-stretch items-center justify-center gap-1">
-            <button
-              onClick={async () => {
-                const startTime = Date.now();
-                await processImage();
-                setTotalTime(Date.now() - startTime);
-              }}
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
-            >
-              фотографировать
-            </button>
+          <div className="flex items-stretch justify-center gap-1">
             <button
               onClick={async () => {
                 if (liveDetection.current) {
@@ -200,109 +191,19 @@ const ObjectDetectionCamera = (props: {
                   runLiveDetection();
                 }
               }}
-              //on hover, shift the button up
               className={`
-              p-2  border-dashed border-2 rounded-xl hover:translate-y-1 
-              ${liveDetection.current ? 'bg-white text-black' : ''}
-              
-              `}
+              p-2 rounded-xl hover:translate-y-1 text-black`}
             >
-              REAL TIME
+              <PlayIcon />
             </button>
           </div>
-          <div className="flex items-stretch items-center justify-center gap-1">
-            <button
-              onClick={() => {
-                reset();
-                setFacingMode(facingMode === 'user' ? 'environment' : 'user');
-              }}
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
-            >
-              изменить камеру
-            </button>
-            <button
-              onClick={() => {
-                reset();
-                props.changeCurrentModelResolution();
-              }}
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
-            >
-              изменить модель
-            </button>
+          <div className="flex items-stretch justify-center gap-1">
             <button
               onClick={reset}
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1 "
+              className="p-2 rounded-xl hover:translate-y-1 text-black"
             >
-              сбросить
+              <SquareStopIcon />
             </button>
-          </div>
-        </div>
-        {/* <div>
-          <div>Yolov10 has a dynamic resolution with a maximum of 640x640</div>
-          <div className="flex items-stretch items-center justify-center gap-1">
-            <input
-              value={modelResolution[0]}
-              max={640}
-              type="number"
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1"
-              placeholder="Width"
-              onChange={(e) => {
-                setModelResolution([
-                  parseInt(e.target.value),
-                  modelResolution[1],
-                ]);
-              }}
-            />
-            <input
-              value={modelResolution[1]}
-              max={640}
-              type="number"
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1"
-              placeholder="Height"
-              onChange={(e) => {
-                setModelResolution([
-                  modelResolution[0],
-                  parseInt(e.target.value),
-                ]);
-              }}
-            />
-            <button
-              onClick={() => {
-                reset();
-                if (modelResolution[0] > 640 || modelResolution[1] > 640) {
-                  alert('Maximum resolution is 640x640');
-                  return;
-                }
-                props.changeCurrentModelResolution(
-                  modelResolution[0],
-                  modelResolution[1]
-                );
-              }}
-              className="p-2 border-2 border-dashed rounded-xl hover:translate-y-1"
-            >
-              Apply
-            </button>
-          </div>
-        </div> */}
-        <div>Используется: {props.modelName}</div>
-        <div className="flex flex-row flex-wrap items-center justify-between w-full gap-3 px-5">
-          <div>
-            {'Время инференса модели: ' + inferenceTime.toFixed() + 'мс'}
-            <br />
-            {'Общее время: ' + totalTime.toFixed() + 'мс'}
-            <br />
-            {'Оверхед: +' + (totalTime - inferenceTime).toFixed(2) + 'мс'}
-          </div>
-          <div>
-            <div>
-              {'FPS модели: ' + (1000 / inferenceTime).toFixed(2) + 'fps'}
-            </div>
-            <div>{'Общий FPS: ' + (1000 / totalTime).toFixed(2) + 'fps'}</div>
-            <div>
-              {'Оверхед FPS: ' +
-                (1000 * (1 / totalTime - 1 / inferenceTime)).toFixed(2) +
-                'fps'}
-            </div>
           </div>
         </div>
       </div>
